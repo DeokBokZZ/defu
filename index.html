@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>绿色地球 - 环保互动网站</title>
+    <meta name="description" content="一个互动式环保教育网站，包含环保知识、垃圾分类游戏和碳足迹计算器">
+    <style>
+        :root {
+            --primary-green: #2e7d32;
+            --light-green: #4caf50;
+            --accent-blue: #0288d1;
+            --earth-brown: #795548;
+            --light-bg: #f1f8e9;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light-bg);
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(to right, var(--primary-green), var(--accent-blue));
+            color: white;
+            padding: 1rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 2;
+        }
+        
+        .earth-animation {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+        
+        .earth {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--accent-blue) 30%, var(--light-green) 70%);
+            top: 50%;
+            left: 10%;
+            transform: translateY(-50%);
+            animation: rotate 20s linear infinite;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        @keyframes rotate {
+            0% { transform: translateY(-50%) rotate(0deg); }
+            100% { transform: translateY(-50%) rotate(360deg); }
+        }
+        
+        nav {
+            background-color: var(--primary-green);
+            padding: 0.5rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        nav ul {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            flex-wrap: wrap;
+        }
+        
+        nav li {
+            margin: 0 1rem;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+        }
+        
+        nav a:hover {
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        section {
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            scroll-margin-top: 60px;
+        }
+        
+        h2 {
+            color: var(--primary-green);
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid var(--light-green);
+            padding-bottom: 0.5rem;
+        }
+        
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .card {
+            background-color: #f9f9f9;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: transform 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+        
+        .card-content {
+            padding: 1.5rem;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--light-green);
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        
+        .btn:hover {
+            background-color: var(--primary-green);
+        }
+        
+        .game-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+        
+        .recycling-game {
+            width: 100%;
+            max-width: 600px;
+            background-color: #e8f5e9;
+            border-radius: 8px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        
+        .items-container {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin: 1.5rem 0;
+        }
+        
+        .item {
+            width: 80px;
+            height: 80px;
+            background-color: white;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0.5rem;
+            cursor: grab;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s;
+            user-select: none;
+        }
+        
+        .item:hover {
+            transform: scale(1.05);
+        }
+        
+        .bins-container {
+            display: flex;
+            justify-content: space-around;
+            margin: 1.5rem 0;
+        }
+        
+        .bin {
+            width: 100px;
+            height: 120px;
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            padding-bottom: 1rem;
+            color: white;
+            font-weight: bold;
+        }
+        
+        .plastic-bin {
+            background-color: #ff9800;
+        }
+        
+        .paper-bin {
+            background-color: #2196f3;
+        }
+        
+        .glass-bin {
+            background-color: #4caf50;
+        }
+        
+        .metal-bin {
+            background-color: #9e9e9e;
+        }
+        
+        .calculator {
+            background-color: #e8f5e9;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        
+        .form-group {
+            margin-bottom: 1rem;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 0.7rem;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        
+        .result {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background-color: white;
+            border-radius: 4px;
+            text-align: center;
+            font-weight: bold;
+        }
+        
+        footer {
+            background-color: var(--primary-green);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+        
+        @media (max-width: 768px) {
+            .card-container {
+                grid-template-columns: 1fr;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            nav li {
+                margin: 0.3rem 0;
+            }
+            
+            .earth {
+                width: 100px;
+                height: 100px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="earth-animation">
+            <div class="earth"></div>
+        </div>
+        <div class="header-content">
+            <h1>绿色地球 - 环保互动网站</h1>
+            <p>一起行动，保护我们共同的家园</p>
+        </div>
+    </header>
+    
+    <nav>
+        <ul>
+            <li><a href="#home">首页</a></li>
+            <li><a href="#knowledge">环保知识</a></li>
+            <li><a href="#actions">环保行动</a></li>
+            <li><a href="#game">互动游戏</a></li>
+            <li><a href="#calculator">碳足迹计算</a></li>
+        </ul>
+    </nav>
+    
+    <div class="container">
+        <section id="home">
+            <h2>欢迎来到绿色地球</h2>
+            <p>地球是我们共同的家园，保护环境是每个人的责任。本网站旨在通过互动方式提高环保意识，提供实用的环保知识和行动建议。</p>
+            <div class="card-container">
+                <div class="card">
+                    <div class="card-content">
+                        <h3>环保行动</h3>
+                        <p>了解日常生活中可以采取的环保行动，从小事做起，保护地球。</p>
+                        <a href="#actions" class="btn">了解更多</a>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-content">
+                        <h3>环保知识</h3>
+                        <p>学习环保知识，了解环境问题的严重性和解决方案。</p>
+                        <a href="#knowledge" class="btn">了解更多</a>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-content">
+                        <h3>互动游戏</h3>
+                        <p>通过有趣的游戏学习垃圾分类和环保知识。</p>
+                        <a href="#game" class="btn">开始游戏</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="knowledge">
+            <h2>环保知识</h2>
+            <div class="card-container">
+                <div class="card">
+                    <div class="card-content">
+                        <h3>气候变化</h3>
+                        <p>全球变暖导致极端天气事件增加，海平面上升，威胁生态系统和人类社会。</p>
+                        <p>解决方案：减少温室气体排放，转向可再生能源，提高能源效率。</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-content">
+                        <h3>塑料污染</h3>
+                        <p>每年有数百万吨塑料进入海洋，威胁海洋生物和生态系统。</p>
+                        <p>解决方案：减少一次性塑料使用，推广可降解材料，加强回收利用。</p>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-content">
+                        <h3>生物多样性丧失</h3>
+                        <p>人类活动导致物种灭绝速度加快，生态系统稳定性受到威胁。</p>
+                        <p>解决方案：保护自然栖息地，可持续利用资源，控制污染。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="actions">
+            <h2>环保行动指南</h2>
+            <div class="card-container">
+                <div class="card">
+                    <div class="card-content">
+                        <h3>减少能源消耗</h3>
+                        <ul>
+                            <li>使用节能灯泡</li>
+                            <li>随手关灯和电器</li>
+                            <li>选择高效能家电</li>
+                            <li>合理使用空调和暖气</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-content">
+                        <h3>减少废物产生</h3>
+                        <ul>
+                            <li>使用可重复使用的购物袋</li>
+                            <li>避免使用一次性塑料制品</li>
+                            <li>选择无包装或简易包装产品</li>
+                            <li>进行垃圾分类和回收</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card">
+                    <div class="card-content">
+                        <h3>可持续出行</h3>
+                        <ul>
+                            <li>步行、骑自行车或使用公共交通</li>
+                            <li>拼车或选择共享出行</li>
+                            <li>选择低排放或电动汽车</li>
+                            <li>减少不必要的旅行</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="game">
+            <h2>垃圾分类游戏</h2>
+            <div class="game-container">
+                <p>将物品拖拽到正确的垃圾桶中，学习垃圾分类知识！</p>
+                <div class="recycling-game">
+                    <h3>垃圾分类挑战</h3>
+                    <div class="items-container">
+                        <div class="item" draggable="true" data-type="plastic">塑料瓶</div>
+                        <div class="item" draggable="true" data-type="paper">报纸</div>
+                        <div class="item" draggable="true" data-type="glass">玻璃杯</div>
+                        <div class="item" draggable="true" data-type="metal">易拉罐</div>
+                    </div>
+                    <div class="bins-container">
+                        <div class="bin plastic-bin" data-type="plastic">塑料</div>
+                        <div class="bin paper-bin" data-type="paper">纸张</div>
+                        <div class="bin glass-bin" data-type="glass">玻璃</div>
+                        <div class="bin metal-bin" data-type="metal">金属</div>
+                    </div>
+                    <p id="game-result">正确分类: <span id="score">0</span>/4</p>
+                    <button class="btn" id="reset-game">重新开始</button>
+                </div>
+            </div>
+        </section>
+        
+        <section id="calculator">
+            <h2>碳足迹计算器</h2>
+            <p>估算您的日常活动产生的碳排放量，了解如何减少碳足迹。</p>
+            <div class="calculator">
+                <div class="form-group">
+                    <label for="transport">每月交通里程 (公里):</label>
+                    <input type="number" id="transport" min="0" value="100">
+                </div>
+                <div class="form-group">
+                    <label for="electricity">每月用电量 (千瓦时):</label>
+                    <input type="number" id="electricity" min="0" value="200">
+                </div>
+                <div class="form-group">
+                    <label for="diet">饮食类型:</label>
+                    <select id="diet">
+                        <option value="vegan">纯素食</option>
+                        <option value="vegetarian">素食</option>
+                        <option value="meat-occasional">偶尔吃肉</option>
+                        <option value="meat-regular" selected>经常吃肉</option>
+                    </select>
+                </div>
+                <button class="btn" id="calculate">计算碳足迹</button>
+                <div class="result" id="carbon-result">
+                    请点击"计算碳足迹"查看结果
+                </div>
+            </div>
+        </section>
+    </div>
+    
+    <footer>
+        <p>绿色地球环保网站 &copy; 2023 | 一起行动，保护我们的地球</p>
+        <p>联系我们: info@greenearth.org</p>
+    </footer>
+
+    <script>
+        // 垃圾分类游戏逻辑
+        document.addEventListener('DOMContentLoaded', function() {
+            const items = document.querySelectorAll('.item');
+            const bins = document.querySelectorAll('.bin');
+            const scoreElement = document.getElementById('score');
+            const resetButton = document.getElementById('reset-game');
+            let score = 0;
+            let placedItems = 0;
+            
+            // 设置拖拽事件
+            items.forEach(item => {
+                item.addEventListener('dragstart', dragStart);
+            });
+            
+            bins.forEach(bin => {
+                bin.addEventListener('dragover', dragOver);
+                bin.addEventListener('drop', drop);
+            });
+            
+            function dragStart(e) {
+                e.dataTransfer.setData('text/plain', e.target.dataset.type);
+            }
+            
+            function dragOver(e) {
+                e.preventDefault();
+            }
+            
+            function drop(e) {
+                e.preventDefault();
+                const itemType = e.dataTransfer.getData('text/plain');
+                const binType = e.target.dataset.type;
+                
+                if (itemType === binType) {
+                    e.target.style.backgroundColor = '#4caf50';
+                    score++;
+                    scoreElement.textContent = score;
+                } else {
+                    e.target.style.backgroundColor = '#f44336';
+                }
+                
+                placedItems++;
+                
+                // 检查游戏是否结束
+                if (placedItems === items.length) {
+                    if (score === items.length) {
+                        alert('恭喜！你完美地完成了垃圾分类！');
+                    } else {
+                        alert(`游戏结束！你的得分是 ${score}/${items.length}`);
+                    }
+                }
+            }
+            
+            // 重置游戏
+            resetButton.addEventListener('click', function() {
+                score = 0;
+                placedItems = 0;
+                scoreElement.textContent = score;
+                
+                bins.forEach(bin => {
+                    if (bin.classList.contains('plastic-bin')) {
+                        bin.style.backgroundColor = '#ff9800';
+                    } else if (bin.classList.contains('paper-bin')) {
+                        bin.style.backgroundColor = '#2196f3';
+                    } else if (bin.classList.contains('glass-bin')) {
+                        bin.style.backgroundColor = '#4caf50';
+                    } else if (bin.classList.contains('metal-bin')) {
+                        bin.style.backgroundColor = '#9e9e9e';
+                    }
+                });
+            });
+            
+            // 碳足迹计算器逻辑
+            const calculateButton = document.getElementById('calculate');
+            calculateButton.addEventListener('click', function() {
+                const transport = parseFloat(document.getElementById('transport').value) || 0;
+                const electricity = parseFloat(document.getElementById('electricity').value) || 0;
+                const diet = document.getElementById('diet').value;
+                
+                // 简化计算（实际计算会更复杂）
+                let transportEmissions = transport * 0.2; // 假设每公里0.2kg CO2
+                let electricityEmissions = electricity * 0.5; // 假设每千瓦时0.5kg CO2
+                
+                let dietEmissions = 0;
+                switch(diet) {
+                    case 'vegan':
+                        dietEmissions = 200;
+                        break;
+                    case 'vegetarian':
+                        dietEmissions = 300;
+                        break;
+                    case 'meat-occasional':
+                        dietEmissions = 500;
+                        break;
+                    case 'meat-regular':
+                        dietEmissions = 800;
+                        break;
+                }
+                
+                const totalEmissions = transportEmissions + electricityEmissions + dietEmissions;
+                
+                document.getElementById('carbon-result').innerHTML = `
+                    <h3>您的月度碳足迹估算</h3>
+                    <p>交通: ${transportEmissions.toFixed(2)} kg CO2</p>
+                    <p>用电: ${electricityEmissions.toFixed(2)} kg CO2</p>
+                    <p>饮食: ${dietEmissions.toFixed(2)} kg CO2</p>
+                    <p style="color: var(--primary-green); font-size: 1.2rem;">总计: ${totalEmissions.toFixed(2)} kg CO2</p>
+                    <p>建议: 尝试减少不必要的出行，使用节能电器，增加植物性食品比例。</p>
+                `;
+            });
+            
+            // 平滑滚动
+            document.querySelectorAll('nav a').forEach(anchor => {
+                anchor.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 60,
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
